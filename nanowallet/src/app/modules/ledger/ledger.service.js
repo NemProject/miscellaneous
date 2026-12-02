@@ -494,16 +494,11 @@ class Ledger {
                         return Promise.reject(result.id);
                     }
                 } else {
-                    let statusCode;
-                    if (appVersion.majorVersion < supportVersion.LEDGER_MAJOR_VERSION) {
-                        statusCode = 2;
-                    } else if (appVersion.minorVersion < supportVersion.LEDGER_MINOR_VERSION) {
-                        statusCode = 2;
-                    } else if (appVersion.patchVersion < supportVersion.LEDGER_PATCH_VERSION) {
-                        statusCode = 2;
-                    } else {
-                        statusCode = 1;
-                    }
+                    const versionDiff =
+                        appVersion.majorVersion - supportVersion.LEDGER_MAJOR_VERSION ||
+                        appVersion.minorVersion - supportVersion.LEDGER_MINOR_VERSION ||
+                        appVersion.patchVersion - supportVersion.LEDGER_PATCH_VERSION;
+                    const statusCode = versionDiff < 0 ? 2 : 1;
                     return Promise.resolve(statusCode);
                 }
             } catch (err) {
