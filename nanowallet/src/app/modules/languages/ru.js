@@ -799,6 +799,7 @@ function RussianProvider($translateProvider) {
         LEDGER_NANO_NOT_OPENED_NEM_APP: 'Пожалуйста, откройте приложение NEM на вашем Ledger устройстве',
         LEDGER_NANO_NOT_OPENED_XYM_APP: 'Пожалуйста, откройте приложение Symbol на вашем Ledger устройстве',
         LEDGER_NANO_DEVICE_LOCKED: 'Пожалуйста, разблокируйте свое Ledger устройство',
+        LEDGER_NANO_TRANSACTION_REFUSED: 'Приложение NEM на вашем Ledger устройстве отклонило эту транзакцию. Пожалуйста, убедитесь, что приложение NEM на устройстве обновлено',
         LEDGER_NANO_USER_REJECT_LOGIN: 'Вход отменен пользователем',
         LEDGER_NANO_USER_REJECT_REQUEST: 'Запрос отменен пользователем',
         LEDGER_NANO_FOLLOW_INSTRUCTION: 'Следуйте инструкциям на вашем Ledger устройстве',

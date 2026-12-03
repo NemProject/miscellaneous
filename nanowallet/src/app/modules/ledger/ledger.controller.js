@@ -83,8 +83,12 @@ class LedgerCtrl {
             case 'NoDevice':
                 this._Alert.ledgerDeviceNotFound();
                 break;
+            case 21781: // 0x5515: device locked (newer firmware)
+                this._Alert.ledgerDeviceLocked();
+                break;
             case 26628:
-            case 27904:
+            case 27904: // 0x6d00: app not open (older firmware)
+            case 27906: // 0x6d02: app not open (dashboard, newer firmware)
                 this._Alert.ledgerNotOpenApp();
                 break;
             case 27264:

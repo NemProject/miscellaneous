@@ -609,6 +609,13 @@ export default class Alert {
         });
     }
 
+    ledgerTransactionRefused() {
+        this._ngToast.create({
+            content: this._$filter('translate')('LEDGER_NANO_TRANSACTION_REFUSED'),
+            className: 'danger'
+        });
+    }
+
     ledgerLoginCancelByUser() {
         this._ngToast.create({
             content: this._$filter('translate')('LEDGER_NANO_USER_REJECT_LOGIN'),

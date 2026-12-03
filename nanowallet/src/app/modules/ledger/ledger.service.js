@@ -53,16 +53,22 @@ class Ledger {
             case 'NoDevice':
                 this._Alert.ledgerDeviceNotFound();
                 break;
-            case 26628:
+            case 21781: // 0x5515: device locked (newer firmware)
+                this._Alert.ledgerDeviceLocked();
+                break;
+            case 26628: // 0x6804: device locked (older firmware)
                 if (isTxSigning) {
                     this._Alert.ledgerDeviceLocked();
                     break;
                 }
-            case 27904:
+            case 27904: // 0x6d00: app not open (older firmware)
+            case 27906: // 0x6d02: app not open (dashboard, newer firmware)
                 this._Alert.ledgerNotOpenApp(isSymbolOptin);
                 break;
-            case 27264:
-                this._Alert.ledgerNotUsingCorrectApp(isSymbolOptin);
+            case 27264: // 0x6a80: data refused by the app
+                // When signing, the app refused the transaction (e.g. a cosigned transaction that does not
+                // match the signed hash); otherwise another app answered the request
+                isTxSigning ? this._Alert.ledgerTransactionRefused() : this._Alert.ledgerNotUsingCorrectApp(isSymbolOptin);
                 break;
             case 27013:
                 isTxSigning ? this._Alert.ledgerTransactionCancelByUser() : this._Alert.ledgerRequestCancelByUser();
@@ -77,7 +83,10 @@ class Ledger {
                 this._Alert.ledgerConnectedOtherApp();
                 break;
             default:
-                isTxSigning ? this._Alert.transactionError(txStatusText) : this._Alert.requestFailed(inputErrorCode);
+                // Show the status text or the status code, so an unmapped error is never an empty message
+                isTxSigning
+                    ? this._Alert.transactionError(txStatusText || inputErrorCode.message || inputErrorCode)
+                    : this._Alert.requestFailed(inputErrorCode);
                 break;
         }
     }

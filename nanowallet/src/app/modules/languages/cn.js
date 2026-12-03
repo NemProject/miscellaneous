@@ -802,6 +802,7 @@ function ChineseProvider($translateProvider) {
         LEDGER_NANO_NOT_OPENED_NEM_APP: '请在Ledger设备上打开NEM程序',
         LEDGER_NANO_NOT_OPENED_XYM_APP: '请在Ledger设备上打开Symbol程序',
         LEDGER_NANO_DEVICE_LOCKED: '请解锁Ledger设备',
+        LEDGER_NANO_TRANSACTION_REFUSED: 'Ledger设备上的NEM程序拒绝了此交易。请确保设备上的NEM程序为最新版本',
         LEDGER_NANO_USER_REJECT_LOGIN: '用户取消登录',
         LEDGER_NANO_USER_REJECT_REQUEST: '用户取消操作',
         LEDGER_NANO_FOLLOW_INSTRUCTION: '请按照Ledger设备上的指示继续',
