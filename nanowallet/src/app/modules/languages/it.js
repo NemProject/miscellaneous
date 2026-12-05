@@ -794,6 +794,7 @@ function ItalianProvider($translateProvider) {
         LEDGER_NANO_NOT_OPENED_NEM_APP: 'Please open NEM app on your Ledger device',
         LEDGER_NANO_NOT_OPENED_XYM_APP: 'Please open Symbol app on your Ledger device',
         LEDGER_NANO_DEVICE_LOCKED: 'Please unlock your Ledger device',
+        LEDGER_NANO_TRANSACTION_REFUSED: 'The NEM app on your Ledger device refused this transaction. Please make sure the NEM app on your device is up to date',
         LEDGER_NANO_USER_REJECT_LOGIN: 'Login cancelled by user',
         LEDGER_NANO_USER_REJECT_REQUEST: 'Request cancelled by user',
         LEDGER_NANO_FOLLOW_INSTRUCTION: 'Follow instructions on your Ledger device',
