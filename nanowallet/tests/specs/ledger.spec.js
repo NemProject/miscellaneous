@@ -3,13 +3,15 @@ import { fail } from "assert";
 describe("Ledger service", function() {
 
   let LedgerService;
+  let AlertService;
 
   beforeEach(function() {
      angular.mock.module('app');
   });
 
-  beforeEach(angular.mock.inject(function(_Ledger_) {
+  beforeEach(angular.mock.inject(function(_Ledger_, _Alert_) {
     LedgerService = _Ledger_;
+    AlertService = _Alert_;
   }));
 
   it ("Has right bip44 path for testnet NetWork", function() {
@@ -113,5 +115,79 @@ describe("Ledger service", function() {
     expect(LedgerService.signTransaction).toHaveBeenCalled();
     expect(result).toEqual(expectedResult);
     done();
+  });
+
+  describe("alertHandler", function() {
+
+    const NEM_APP = false;
+    const SIGNING = true;
+    const NOT_SIGNING = false;
+
+    const assertAlert = (errorCode, isTxSigning, alertName, ...expectedArgs) => {
+      // GIVEN
+      spyOn(AlertService, alertName);
+
+      // WHEN
+      LedgerService.alertHandler(errorCode, NEM_APP, isTxSigning);
+
+      // THEN
+      if (expectedArgs.length)
+        expect(AlertService[alertName]).toHaveBeenCalledWith(...expectedArgs);
+      else
+        expect(AlertService[alertName]).toHaveBeenCalled();
+    };
+
+    it ("Asks to unlock the device on 0x5515 (newer firmware)", function() {
+      assertAlert(0x5515, SIGNING, 'ledgerDeviceLocked');
+    });
+
+    it ("Asks to unlock the device on 0x5515 outside signing", function() {
+      assertAlert(0x5515, NOT_SIGNING, 'ledgerDeviceLocked');
+    });
+
+    it ("Asks to open the app on 0x6d02 (newer firmware)", function() {
+      assertAlert(0x6d02, NOT_SIGNING, 'ledgerNotOpenApp', NEM_APP);
+    });
+
+    it ("Asks to open the app on 0x6d00 (older firmware)", function() {
+      assertAlert(0x6d00, NOT_SIGNING, 'ledgerNotOpenApp', NEM_APP);
+    });
+
+    it ("Shows transaction refused on 0x6a80 while signing", function() {
+      // GIVEN
+      spyOn(AlertService, 'ledgerNotUsingCorrectApp');
+
+      // WHEN + THEN
+      assertAlert(0x6a80, SIGNING, 'ledgerTransactionRefused');
+      expect(AlertService.ledgerNotUsingCorrectApp).not.toHaveBeenCalled();
+    });
+
+    it ("Shows not using the correct app on 0x6a80 outside signing", function() {
+      // GIVEN
+      spyOn(AlertService, 'ledgerTransactionRefused');
+
+      // WHEN + THEN
+      assertAlert(0x6a80, NOT_SIGNING, 'ledgerNotUsingCorrectApp', NEM_APP);
+      expect(AlertService.ledgerTransactionRefused).not.toHaveBeenCalled();
+    });
+
+    it ("Shows the status text for an unmapped error while signing", function() {
+      // GIVEN
+      spyOn(AlertService, 'transactionError');
+
+      // WHEN
+      LedgerService.alertHandler(0x6e00, NEM_APP, SIGNING, 'CLA_NOT_SUPPORTED');
+
+      // THEN
+      expect(AlertService.transactionError).toHaveBeenCalledWith('CLA_NOT_SUPPORTED');
+    });
+
+    it ("Shows the error message for an unmapped error while signing without status text", function() {
+      assertAlert(new Error('Unexpected failure'), SIGNING, 'transactionError', 'Unexpected failure');
+    });
+
+    it ("Shows the status code for an unmapped error while signing without status text or message", function() {
+      assertAlert(0x6e00, SIGNING, 'transactionError', 0x6e00);
+    });
   });
 });

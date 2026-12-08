@@ -805,6 +805,7 @@ function UkrainianProvider($translateProvider) {
         LEDGER_NANO_NOT_OPENED_NEM_APP: 'Будь ласка, відкрийте додаток NEM на вашому пристрої Ledger',
         LEDGER_NANO_NOT_OPENED_XYM_APP: 'Будь ласка, відкрийте додаток Symbol на вашому пристрої Ledger',
         LEDGER_NANO_DEVICE_LOCKED: 'Будь ласка, розблокуйте ваш пристрій Ledger',
+        LEDGER_NANO_TRANSACTION_REFUSED: 'Додаток NEM на вашому пристрої Ledger відхилив цю транзакцію. Будь ласка, переконайтеся, що додаток NEM на вашому пристрої оновлено',
         LEDGER_NANO_USER_REJECT_LOGIN: 'Вхід скасовано користувачем',
         LEDGER_NANO_USER_REJECT_REQUEST: 'Запит скасовано користувачем',
         LEDGER_NANO_FOLLOW_INSTRUCTION: 'Дотримуйтесь інструкцій на своєму пристрої Ledger',

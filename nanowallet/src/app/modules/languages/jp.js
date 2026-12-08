@@ -813,6 +813,7 @@ function JapaneseProvider($translateProvider) {
       LEDGER_NANO_NOT_OPENED_NEM_APP: 'Ledgerデバイスで NEMアプリを開いてください。',
       LEDGER_NANO_NOT_OPENED_XYM_APP: 'Ledgerデバイスで Symbolアプリを開いてください。',
       LEDGER_NANO_DEVICE_LOCKED: 'Ledgerデバイスのロックを解除してください。',
+      LEDGER_NANO_TRANSACTION_REFUSED: 'LedgerデバイスのNEMアプリがこのトランザクションを拒否しました。デバイスのNEMアプリが最新版であることを確認してください。',
       LEDGER_NANO_USER_REJECT_LOGIN: 'ユーザーによってログインはキャンセルされました。',
       LEDGER_NANO_USER_REJECT_REQUEST: 'ユーザーによってリクエストはキャンセルされました。',
       LEDGER_NANO_FOLLOW_INSTRUCTION: 'Ledgerデバイスの指示に従ってください。',
