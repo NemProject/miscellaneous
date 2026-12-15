@@ -794,6 +794,7 @@ function SpanishProvider($translateProvider) {
         LEDGER_NANO_NOT_OPENED_NEM_APP: 'Abre la aplicación NEM en tu dispositivo Ledger',
         LEDGER_NANO_NOT_OPENED_XYM_APP: 'Por favor, abre la aplicación Symbol en tu dispositivo Ledger',
         LEDGER_NANO_DEVICE_LOCKED: 'Por favor, desbloquea tu dispositivo Ledger',
+        LEDGER_NANO_TRANSACTION_REFUSED: 'La aplicación NEM de tu dispositivo Ledger ha rechazado esta transacción. Asegúrate de que la aplicación NEM de tu dispositivo esté actualizada',
         LEDGER_NANO_USER_REJECT_LOGIN: 'Inicio de sesión cancelado por el usuario',
         LEDGER_NANO_USER_REJECT_REQUEST: 'Solicitud cancelada por el usuario',
         LEDGER_NANO_FOLLOW_INSTRUCTION: 'Sigue las instrucciones de tu dispositivo Ledger',
