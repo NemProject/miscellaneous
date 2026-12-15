@@ -1,5 +1,12 @@
 # Changelog
 
+## Version 2.7.3
+
+   - Fixed Ledger app version check that wrongly rejected newer NEM and Symbol app versions (e.g. 0.1.0, 1.0.0) as outdated
+   - Mapped newer Ledger status words: locked device (0x5515) and no app open (0x6d02)
+   - Added a dedicated message when the NEM Ledger app refuses a transaction (0x6A80) instead of the "wrong app" error
+   - Unmapped Ledger errors during signing now show the status text or code instead of an empty message
+
 ## Version 2.7.2
 
    - Replaced Poloniex market data with CoinGecko
